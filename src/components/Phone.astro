@@ -7,6 +7,7 @@ const { rx = 4, ry = -15, id = "phone" } = Astro.props;
 <div class="phone" id={id} data-phone style={`--rx: ${rx}deg; --ry: ${ry}deg;`}>
   {Array.from({ length: 44 }, (_, i) => (
     <i
+      data-layer={i == 10 ? "back_plate" : ""}
       class={i < 10 ? "layer camera" : "layer body"}
       style={`transform: translateZ(${(i - 18) * 0.5}px)`}
     >

@@ -1,77 +1,77 @@
-section.hero {
+.hero {
 	position: relative;
-	width: 100%;
-	height: 100dvh;
+	box-sizing: border-box;
 	display: flex;
-	justify-content: space-between;
+	flex-direction: column;
 	align-items: flex-start;
-	container-type: size;
-	padding: var(--pad-y) var(--pad-x);
+
+	width: 100%;
+	min-height: 100svh;
+	padding: max(5rem, var(--pad-y)) var(--pad-x) var(--pad-y);
+
+	overflow: clip;
+	container-type: inline-size;
 }
 
-section.hero > .container {
-	width: fit-content;
+.hero > .container {
+	position: relative;
 	z-index: 2;
+	width: fit-content;
+	max-width: 100%;
 }
 
-section.hero h1 {
+.hero > .container h1 {
+	margin: 0 0 0.25em;
 	font-size: min(24cqi, 20svh);
 	line-height: 0.8;
-	margin: 0 0 0.25em;
 }
 
-section.hero p {
+.hero > .container p {
 	width: 0;
 	min-width: 100%;
-	font-size: 1.5rem;
+	margin: 0;
+	font-size: clamp(1rem, 2vw, 1.5rem);
 }
 
 /* Phone */
-section.hero .phone {
-	position: absolute !important;
+.hero > .phone {
+	--height: calc(100svh - 7rem);
+
+	position: absolute;
 	z-index: 1;
 
-	top: var(--pad-y);
-	right: calc(var(--pad-x) + 8rem);
-
-	scale: 1.2;
-	transform-origin: center;
+	right: var(--pad-x);
+	bottom: 2rem;
 }
 
-section.hero .phone .layer.body .screen > h2 {
-	text-align: left;
-	font-size: 60px;
+.hero > .phone .screen {
+	container-type: size;
+	display: flex;
+	flex-direction: column;
 
-	line-height: 0.8;
-	color: white;
+	justify-content: flex-start;
+	align-items: center;
+
+	padding-top: 5rem;
 }
 
-section.hero .phone .layer.body .screen > h2 span {
-	display: inline-block;
+.hero > .phone .screen .time {
+	font-size: 3rem;
+	font-weight: bold;
 }
 
-section.hero .phone h2 {
-	display: none;
-}
+@media (max-aspect-ratio: 4 / 5) {
+	.hero {
+		align-items: center;
+		text-align: center;
+	}
 
-@media (max-width: 580px) {
-	section.hero > div[data-phone] {
-		top: unset;
-		bottom: 70px;
+	.hero > .phone {
+		--height: 55svh;
 
-		left: 50%;
+		position: relative;
 		right: auto;
-
-		translate: -50% 0;
-		transform-origin: center;
-	}
-
-	section.hero .phone h2 {
-		display: block;
-	}
-
-	section.hero > .container h1,
-	section.hero > .container p {
-		display: none;
+		bottom: auto;
+		margin-top: 2rem;
 	}
 }

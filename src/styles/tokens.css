@@ -53,6 +53,6 @@
 	--font-primary: "Bricolage Grotesque Variable", system-ui, sans-serif;
 
 	/* Padding */
-	--pad-y: clamp(5rem, 20vw - 2.5rem, 10rem);
-	--pad-x: min(20rem, 10vw);
+	--pad-x: clamp(1rem, 10vw, 20rem);
+	--pad-y: clamp(1rem, 8vw, 10rem);
 }
