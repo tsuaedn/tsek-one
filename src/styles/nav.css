@@ -1,0 +1,21 @@
+nav {
+	--yp: 0;
+	position: fixed;
+	z-index: 100;
+
+	top: var(--yp);
+	left: 0;
+
+	width: 100%;
+	height: auto;
+
+	padding: 1rem max(8vw, 1rem);
+	border-bottom: 1px solid var(--border);
+
+	background: var(--bg-primary);
+}
+
+nav a.logo {
+	font-size: 1.2rem;
+	font-weight: bold;
+}
