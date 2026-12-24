@@ -42,3 +42,12 @@ if (menu_btn) {
 		menu_btn.classList.toggle("closed");
 	});
 }
+
+menu?.querySelectorAll("a").forEach((link) => {
+	link.addEventListener("click", () => {
+		menu.classList.remove("visible");
+		menu_btn?.classList.remove("closed");
+		menu_btn?.setAttribute("aria-expanded", "false");
+		menu_btn?.setAttribute("aria-label", "Open menu");
+	});
+});
