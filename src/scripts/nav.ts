@@ -1,5 +1,10 @@
 const nav = document.getElementById("nav");
 
+const menu = document.getElementById("menu");
+const menu_btn = document.getElementById("menu-btn");
+
+let menu_open = false;
+
 if (nav) {
 	let owy = 0;
 	let yp = 0;
@@ -14,6 +19,26 @@ if (nav) {
 		owy = wy;
 	};
 
-	window.addEventListener("scroll", handle_nav, { passive: true });
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (menu_open) {
+				menu?.classList.remove("visible");
+				menu_btn?.classList.remove("closed");
+			}
+			handle_nav();
+		},
+		{ passive: true },
+	);
 	handle_nav();
+}
+
+if (menu_btn) {
+	menu_btn.addEventListener("click", (e) => {
+		e.preventDefault();
+
+		menu_open = !menu_open;
+		menu?.classList.toggle("visible");
+		menu_btn.classList.toggle("closed");
+	});
 }
