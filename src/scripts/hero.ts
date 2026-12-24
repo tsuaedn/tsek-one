@@ -11,7 +11,7 @@ window.addEventListener("scroll", (_) => {
 
 	if (scroll >= limit) return;
 	if (mobile_text)
-		mobile_text.style.transform = `translateX(-${scroll * 0.4}px)`;
+		mobile_text.style.transform = `translateX(${scroll * 0.4}px)`;
 });
 
 gsap.registerPlugin(ScrollTrigger);
