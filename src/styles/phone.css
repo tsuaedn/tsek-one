@@ -1,6 +1,6 @@
 .phone {
 	--body-bd: #191611;
-	--screeni: url(./wallpaper.jpg);
+	--screeni: url(/wallpaper.jpg);
 
 	--rx: 4deg;
 	--ry: -15deg;
