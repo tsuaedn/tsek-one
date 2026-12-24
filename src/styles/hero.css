@@ -57,7 +57,7 @@ section.hero .phone h2 {
 @media (max-width: 580px) {
 	section.hero > div[data-phone] {
 		top: unset;
-		bottom: 100px;
+		bottom: 70px;
 
 		left: 50%;
 		right: auto;
