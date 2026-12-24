@@ -1,0 +1,85 @@
+.phone {
+	--body-bd: #191611;
+	--screeni: url(./wallpaper.jpg);
+
+	--rx: 4deg;
+	--ry: -15deg;
+
+	--radius: 2rem;
+
+	--cam-bd: #080808;
+	--lns-bd: #131313;
+
+	position: relative;
+	aspect-ratio: 9 / 19.5;
+
+	width: 240px;
+
+	transform-style: preserve-3d;
+	transform: rotateX(var(--rx)) rotateY(var(--ry));
+
+	border-radius: var(--radius);
+	background: var(--body-bd);
+
+	user-select: none;
+}
+
+.phone > * {
+	position: absolute;
+	inset: 0;
+
+	border-radius: var(--radius);
+}
+
+.phone .layer.body {
+	background: var(--body-bd);
+}
+
+/* Screen */
+.phone .layer.body .screen {
+	position: absolute;
+	z-index: 1;
+
+	inset: 4px;
+	border-radius: var(--radius);
+	background:
+		linear-gradient(115deg, #ffffff22 0%, transparent 38%),
+		var(--screeni) center right / cover,
+		#02030a;
+
+	display: flex;
+	flex-direction: column;
+
+	justify-content: center;
+	align-items: center;
+
+	padding: 2rem;
+	overflow: hidden;
+}
+
+/* Front Camera */
+.phone .layer.body .camera {
+	position: absolute;
+	z-index: 2;
+
+	inset: 15px 80px calc(100% - 35px) 80px;
+	border-radius: var(--radius);
+
+	background: var(--cam-bd);
+}
+
+/* Back Camera */
+.phone .layer.camera {
+	inset: 20px 50px calc(100% - 60px) 50px;
+	border: 2px solid var(--body-bd);
+
+	background: var(--cam-bd);
+}
+
+.phone .layer.camera .glass {
+	position: absolute;
+	inset: 5px;
+
+	border-radius: var(--radius);
+	background: var(--lns-bd);
+}

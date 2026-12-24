@@ -1,0 +1,14 @@
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background: var(--bg-primary);
+	color: var(--text-primary);
+
+	font-family: var(--font-primary);
+}
+
+.hl {
+	color: var(--accent);
+}

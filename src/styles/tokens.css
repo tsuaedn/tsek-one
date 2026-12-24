@@ -1,0 +1,58 @@
+:root {
+	color-scheme: light dark;
+
+	--accent: #f74c00;
+
+	/* Accent */
+	--accent-light: light-dark(
+		oklch(from var(--accent) 55% c h),
+		oklch(from var(--accent) 85% c h)
+	);
+	--accent-soft: light-dark(
+		oklch(from var(--accent) 95% c h),
+		oklch(from var(--accent) 95% c h)
+	);
+	--accent-dark: light-dark(
+		oklch(from var(--accent) 45% c h),
+		oklch(from var(--accent) 45% c h)
+	);
+
+	/* Backgrounds */
+	--bg-primary: light-dark(
+		oklch(98% 0.005 60),
+		oklch(from var(--accent) 12% 0.015 h)
+	);
+	--bg-secondary: light-dark(
+		oklch(95% 0.008 60),
+		oklch(from var(--accent) 17% 0.02 h)
+	);
+	--surface: light-dark(
+		oklch(92% 0.01 60),
+		oklch(from var(--accent) 21% 0.025 h)
+	);
+
+	/* Borders */
+	--border: light-dark(oklch(88% 0.01 60), oklch(30% 0.015 60));
+	--border-strong: light-dark(oklch(80% 0.012 60), oklch(40% 0.015 60));
+
+	/* Text */
+	--text-primary: light-dark(
+		oklch(15% 0.01 60),
+		oklch(from var(--accent) 96% 0.005 h)
+	);
+	--text-secondary: light-dark(
+		oklch(40% 0.01 60),
+		oklch(from var(--accent) 75% 0.01 h)
+	);
+	--text-muted: light-dark(
+		oklch(55% 0.01 60),
+		oklch(from var(--accent) 60% 0.015 h)
+	);
+
+	/* Fonts */
+	--font-primary: "Bricolage Grotesque Variable", system-ui, sans-serif;
+
+	/* Padding */
+	--pad-y: clamp(5rem, 20vw - 2.5rem, 10rem);
+	--pad-x: min(20rem, 10vw);
+}

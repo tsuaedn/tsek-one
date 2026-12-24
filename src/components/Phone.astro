@@ -1,0 +1,26 @@
+---
+import "../styles/phone.css";
+
+const { rx = 4, ry = -15, id = "phone" } = Astro.props;
+---
+
+<div class="phone" id={id} data-phone style={`--rx: ${rx}deg; --ry: ${ry}deg;`}>
+  {Array.from({ length: 44 }, (_, i) => (
+    <i
+      class={i < 10 ? "layer camera" : "layer body"}
+      style={`transform: translateZ(${(i - 18) * 0.5}px)`}
+    >
+      {i === 0 ? (
+        <div class="glass"></div>
+      ) : i === 43 ? (
+        <>
+          <div class="screen">
+            <slot name="screen" />
+          </div>
+
+          <div class="camera"></div>
+        </>
+      ) : null}
+    </i>
+  ))}
+</div>

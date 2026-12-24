@@ -1,0 +1,21 @@
+---
+import "../styles/order.css";
+import Phone from "./Phone.astro";
+---
+
+<section class="order">
+  <h2>Get yours today</h2>
+
+  <div class="stage">
+    <Phone id="order_phone" rx={4} ry={25} />
+  </div>
+
+  <div class="form">
+    <input type="email" placeholder="you@example.com" />
+    <button>Order</button>
+  </div>
+</section>
+
+<script>
+  import "../scripts/order.ts";
+</script>

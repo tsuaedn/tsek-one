@@ -1,0 +1,112 @@
+---
+import "../styles/sec.css";
+---
+
+<section class="sec" id="security">
+  <h2>
+    Nobody else gets <span class="hl">in</span>.
+  </h2>
+  <p>
+    Security you can feel in your hand, not just read about in a settings menu.
+  </p>
+
+  <div class="grid">
+    <div class="block">
+      <h3>3 physical kill switches</h3>
+      <p>
+        Dedicated hardware switches for the microphone and cameras, giving you
+        direct physical control over your privacy.
+      </p>
+    </div>
+
+    <div class="block">
+      <h3>Zero-trust connectivity</h3>
+      <p>
+        Every connection request is treated as untrusted until explicitly
+        approved.
+      </p>
+    </div>
+
+    <div class="block">
+      <h3>Isolated security chip</h3>
+      <p>
+        Your encryption keys and sensitive credentials stay inside a dedicated
+        security chip, isolated from the phone's main processor.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid f">
+    <div class="block">
+      <span class="n">10</span>
+      <span class="t">years of security updates</span>
+    </div>
+
+    <div class="block">
+      <span class="n">0</span>
+      <span class="t">Trackers</span>
+    </div>
+
+    <div class="block">
+      <span class="n">100%</span>
+      <span class="t">local biometric verification</span>
+    </div>
+
+    <div class="block">
+      <span class="n">24/7</span>
+      <span class="t">hardware-backed threat protection</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const counters = document.querySelectorAll<HTMLElement>(".n");
+
+  const duration = 1000;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const el = entry.target as HTMLElement;
+        const original = el.textContent || "";
+
+        const numbers = [...original.matchAll(/\d+/g)];
+
+        const targets = numbers.map((match) => Number(match[0]));
+
+        const start = performance.now();
+
+        const animate = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+
+          const eased = progress;
+
+          let index = 0;
+
+          el.textContent = original.replace(/\d+/g, () => {
+            const value = Math.floor(targets[index] * eased);
+            index++;
+
+            return String(value);
+          });
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            el.textContent = original;
+          }
+        };
+
+        requestAnimationFrame(animate);
+        observer.unobserve(el);
+      });
+    },
+    {
+      threshold: 0.5,
+    },
+  );
+
+  counters.forEach((counter) => observer.observe(counter));
+</script>
