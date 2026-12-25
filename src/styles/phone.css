@@ -5,6 +5,9 @@
 	--rx: 4deg;
 	--ry: -15deg;
 
+	--tx: 0;
+	--ty: 0;
+
 	--radius: 2rem;
 
 	--cam-bd: #080808;
@@ -13,18 +16,17 @@
 	position: relative;
 	box-sizing: border-box;
 
-	height: 550px;
-	width: calc(550px * 9 / 19.5);
-	aspect-ratio: 9 / 19.5;
+	width: 240px;
+	aspect-ratio: 9 / 19.5; /* height = 520px */
 
-	min-width: 0;
 	min-height: 0;
 	max-width: none;
 	flex: none;
 	align-self: center;
 
 	transform-style: preserve-3d;
-	transform: rotateX(var(--rx)) rotateY(var(--ry));
+	transform: rotateX(var(--rx)) rotateY(var(--ry)) translateX(var(--tx))
+		translateY(var(--ty));
 
 	border-radius: var(--radius);
 	background: var(--body-bd);

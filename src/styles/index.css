@@ -1,0 +1,35 @@
+body #phone {
+	--slide-out: 0vw;
+	--slide-in: 0vw;
+	translate: calc(var(--slide-out) - var(--slide-in)) 0;
+
+	position: fixed;
+
+	right: 15rem;
+	bottom: 2rem;
+	scale: 1.2;
+	transform-origin: bottom center;
+}
+
+body #phone .layer.camera {
+	transition: border-color 0.3s;
+}
+
+body #phone.lens-open .layer.camera {
+	border-color: transparent !important;
+}
+
+@media (max-width: 600px) {
+	section.hero h1 {
+		--pad-y: 1rem !important;
+	}
+	body #phone {
+		left: 0;
+		right: 0;
+
+		scale: 0.8;
+
+		margin-inline: auto;
+		--tx: 0px !important;
+	}
+}

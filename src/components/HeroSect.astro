@@ -1,0 +1,60 @@
+<section class="hero" id="hero">
+  <div class="container">
+    <h1>
+      It's <span class="hl">truly</span>
+      <br />
+      yours.
+    </h1>
+    <p>
+      Tesk One is the phone that answers only to you. Private by design,
+      personal in every detail.
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    width: 100%;
+    min-height: 100dvh;
+
+    padding: max(5rem, var(--pad-y)) var(--pad-x) var(--pad-y);
+    container-type: inline-size;
+  }
+
+  .hero .container {
+    position: relative;
+    z-index: 2;
+
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    margin: 0 0 0.25em;
+    font-size: min(20cqi, 20svh);
+    line-height: 0.8;
+  }
+
+  .hero p {
+    width: 0;
+    min-width: 100%;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  @media (max-width: 600px) {
+    .hero .container {
+      margin-inline: auto;
+    }
+
+    .hero h1 {
+      text-align: center;
+    }
+
+    .hero p {
+      width: 100%;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,7 +1,3 @@
----
-import "../styles/sec.css";
----
-
 <section class="sec" id="security">
   <h2>
     Nobody else gets <span class="hl">in</span>.
@@ -110,3 +106,77 @@ import "../styles/sec.css";
 
   counters.forEach((counter) => observer.observe(counter));
 </script>
+
+<style>
+  section.sec {
+    width: 100%;
+    height: max-content;
+
+    padding: var(--pad-y) var(--pad-x);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  section.sec > h2 {
+    font-size: min(12cqi, 8svh);
+  }
+
+  section.sec > p {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+  }
+
+  section.sec > .grid {
+    width: 100%;
+    height: auto;
+
+    margin-top: 2rem;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 1rem;
+  }
+
+  section.sec > .grid > .block {
+    padding: 2rem;
+
+    border-radius: 1rem;
+    background: var(--border);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+  }
+
+  section.sec > .grid.f > .block {
+    justify-content: center;
+    align-items: center;
+  }
+
+  section.sec > .grid > .block > h3 {
+    font-size: 1.8rem;
+  }
+
+  section.sec > .grid > .block > p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+  }
+
+  section.sec > .grid > .block > span.n {
+    font-size: 5rem;
+    font-weight: bold;
+
+    color: var(--accent);
+  }
+
+  section.sec > .grid > .block > span.t {
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+</style>

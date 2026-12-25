@@ -54,5 +54,5 @@
 
 	/* Padding */
 	--pad-x: clamp(1rem, 10vw, 20rem);
-	--pad-y: clamp(1rem, 8vw, 10rem);
+	--pad-y: clamp(0.5rem, 5vw, 10rem);
 }

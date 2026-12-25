@@ -1,20 +1,33 @@
 ---
+import "../styles/index.css";
+
 import Layout from "../layouts/Layout.astro";
 
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 
-import Hero from "../components/Hero.astro";
+import HeroSect from "../components/HeroSect.astro";
+import CamSect from "../components/CamSect.astro";
+import SpecsSect from "../components/SpecsSect.astro";
 import Sec from "../components/Sec.astro";
-import Specs from "../components/Specs.astro";
-import Order from "../components/Order.astro";
+import OrderSect from "../components/OrderSect.astro";
+
+import Phone from "../components/Phone.astro";
 ---
 
 <Layout>
   <Nav />
-  <Hero />
+
+  <Phone rx={0} ry={0} />
+  <HeroSect />
+  <CamSect />
   <Sec />
-  <Specs />
-  <Order />
+  <SpecsSect />
+  <OrderSect />
+
   <Footer />
 </Layout>
+
+<script>
+  import "../scripts/index.ts";
+</script>

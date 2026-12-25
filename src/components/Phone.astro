@@ -1,10 +1,15 @@
 ---
 import "../styles/phone.css";
 
-const { rx = 4, ry = -15, id = "phone" } = Astro.props;
+const { rx = 4, ry = -15, id = "phone", tx = 0, ty = 0 } = Astro.props;
 ---
 
-<div class="phone" id={id} data-phone style={`--rx: ${rx}deg; --ry: ${ry}deg;`}>
+<div
+  class="phone"
+  id={id}
+  data-phone
+  style={`--rx: ${rx}deg; --ry: ${ry}deg; --tx: ${tx}px; --ty: ${ty}px;`}
+>
   {Array.from({ length: 44 }, (_, i) => (
     <i
       data-layer={i == 10 ? "back_plate" : ""}

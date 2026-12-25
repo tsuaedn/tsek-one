@@ -1,0 +1,68 @@
+<section class="cam" id="camera">
+  <div class="container">
+    <h2>
+      See it
+      <br />
+      <span class="hl">your way</span>.
+    </h2>
+    <p>
+      <span>
+        <b>50 mp</b> main, f/1.7
+      </span>
+      <br />
+      <span>
+        <b>48 MP</b> ultra wide, 120°
+      </span>
+      <br />
+      <span>
+        <b>5×</b> optical telephoto
+      </span>
+      <br />
+    </p>
+  </div>
+</section>
+
+<style>
+  .cam {
+    width: 100%;
+    min-height: 100dvh;
+    padding: max(5rem, var(--pad-y)) var(--pad-x) var(--pad-y);
+    container-type: inline-size;
+  }
+
+  .cam .container {
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .cam h2 {
+    margin: 0 0 0.25em;
+    font-size: min(20cqi, 20svh);
+    line-height: 0.8;
+  }
+
+  .cam p {
+    width: 0;
+    min-width: 100%;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    text-wrap: wrap;
+    text-align: justify;
+  }
+
+  @media (max-width: 600px) {
+    .cam .container {
+      margin-inline: auto;
+    }
+
+    .cam h2 {
+      text-align: center;
+    }
+
+    .cam p {
+      text-align-last: center;
+    }
+  }
+</style>
