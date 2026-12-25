@@ -31,6 +31,10 @@ section.order .stage {
 	gap: 5rem;
 }
 
+section.order .phone {
+	cursor: grab;
+}
+
 section.order .form {
 	margin-top: 2rem;
 
@@ -78,7 +82,6 @@ section.order .form button {
 	border: 0;
 	border-radius: 50%;
 	cursor: pointer;
-	/* the light-to-dark gradient makes a flat color look like metal */
 	background: linear-gradient(
 		135deg,
 		color-mix(in oklab, var(--c), white 35%),

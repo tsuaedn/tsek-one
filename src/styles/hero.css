@@ -11,30 +11,46 @@
 
 	overflow: clip;
 	container-type: inline-size;
+	perspective: 1200px;
 }
 
-.hero > .container {
+.hero .container {
 	position: relative;
 	z-index: 2;
 	width: fit-content;
 	max-width: 100%;
+	display: grid;
 }
 
-.hero > .container h1 {
+.hero .container > * {
+	grid-area: 1 / 1;
+}
+
+.hero .container h1 {
 	margin: 0 0 0.25em;
 	font-size: min(24cqi, 20svh);
 	line-height: 0.8;
 }
 
-.hero > .container p {
+.hero .container p {
 	width: 0;
 	min-width: 100%;
 	margin: 0;
 	font-size: clamp(1rem, 2vw, 1.5rem);
 }
 
+.hero .specs {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.hero .specs ul {
+	list-style: none;
+	font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
 /* Phone */
-.hero > .phone {
+.hero .phone {
 	--height: calc(100svh - 7rem);
 
 	position: absolute;
@@ -73,6 +89,6 @@
 		position: relative;
 		right: auto;
 		bottom: auto;
-		margin-top: 2rem;
+		margin-top: -2rem; /* more negative = higher */
 	}
 }
