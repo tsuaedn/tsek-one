@@ -5,9 +5,46 @@ import Phone from "./Phone.astro";
 
 <section class="order" id="order">
   <h2>Get yours today</h2>
-
   <div class="stage">
     <Phone id="order_phone" rx={0} ry={0} />
+
+    <div class="colors">
+      <button
+        style="--c:#d9641f"
+        data-color="#d9641f"
+        data-rough="0.35"
+        aria-label="Solar Orange"
+        aria-pressed="true"
+      ></button>
+      <button
+        style="--c:#4a1521"
+        data-color="#4a1521"
+        data-rough="0.30"
+        aria-label="Black Cherry"
+        aria-pressed="false"
+      ></button>
+      <button
+        style="--c:#2b3a55"
+        data-color="#2b3a55"
+        data-rough="0.35"
+        aria-label="Deep Ocean"
+        aria-pressed="false"
+      ></button>
+      <button
+        style="--c:#a8a29a"
+        data-color="#a8a29a"
+        data-rough="0.45"
+        aria-label="Raw Titanium"
+        aria-pressed="false"
+      ></button>
+      <button
+        style="--c:#1c1c1e"
+        data-color="#1c1c1e"
+        data-rough="0.25"
+        aria-label="Obsidian"
+        aria-pressed="false"
+      ></button>
+    </div>
   </div>
 
   <div class="form">

@@ -16,14 +16,19 @@ section.order .stage {
 	margin-top: 2rem;
 
 	width: 100%;
+	height: max-content;
 	background: oklch(from var(--border) l c h / 0.2);
 
 	display: flex;
-	justify-content: center;
+	flex-direction: column;
+
+	justify-content: space-between;
 	align-items: center;
 
 	padding: 5rem 2rem;
 	border-radius: 2rem;
+
+	gap: 5rem;
 }
 
 section.order .form {
@@ -60,4 +65,29 @@ section.order .form button {
 
 	padding: 0.6rem 1.2rem;
 	border-radius: 2rem;
+}
+
+.colors {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.colors button {
+	width: 2rem;
+	aspect-ratio: 1;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	/* the light-to-dark gradient makes a flat color look like metal */
+	background: linear-gradient(
+		135deg,
+		color-mix(in oklab, var(--c), white 35%),
+		var(--c) 50%,
+		color-mix(in oklab, var(--c), black 30%)
+	);
+}
+
+.colors button[aria-pressed="true"] {
+	outline: 2px solid var(--c);
+	outline-offset: 3px;
 }
